@@ -1,156 +1,142 @@
-# EMS Bus Gateway
+# EMS Bus Gateway - Through-Hole Perfboard Version
 
-> **This is a modified version of [mariusgreuel/EMS-Bus-Gateway](https://github.com/mariusgreuel/EMS-Bus-Gateway)**, redesigned with through-hole components for a single-sided PCB. See below for the differences.
+This repository contains the schematic and board layout of an **EMS Bus Gateway** that you can **build by hand on a perfboard, without having a PCB manufactured**. Together with the [EMS-ESP](https://github.com/emsesp/EMS-ESP32) firmware, it connects EMS Bus devices, such as **Buderus Logamax** boilers, to your home automation system.
 
-## Differences from the original project
+It is based on the [EMS Bus Gateway by Marius Greuel](https://github.com/mariusgreuel/EMS-Bus-Gateway), which uses SMD components and a Seeed Studio XIAO ESP32C3.
 
-- **Through-hole components only:** All SMD parts were replaced by through-hole parts, so the board is easy to solder by hand.
-- **Single-sided PCB:** All traces are on the bottom copper layer. The only connections on the top side are 4 straight wire jumpers (`+3V3`, `Tx`, `Rx` and `Temp`), so the board is suitable for home etching.
-- **Can be built on perfboard:** If you prefer, you can build the circuit on a perforated prototyping board (pertinax), using the same layout as shown in the PCB file.
-- **ESP32-DevKitC-32D** instead of the Seeed Studio XIAO ESP32C3.
-- **Screw terminals** for the EMS bus (`J5`) and for an additional 3-pin `+3V3` / `Temp` / `GND` connector (`J1`).
+![Assembled prototype on perfboard](docs/IMG_7938.JPG)
 
-The board measures about 99 x 71 mm. The ESP32 pins are assigned as follows:
+## Why this version?
 
-| Signal | GPIO |
-| ------ | ---- |
-| Rx     | 23   |
-| Tx     | 5    |
-| Temp   | 18   |
-| LED    | 2    |
+The goal is to get a working prototype quickly, using common parts and a soldering iron:
 
-> Note: The modified design is in the [KiCad project](./pcb). The files in `docs` (schematic, component layout, component list, Gerber files and pictures), the component list `pcb/ems-bus-gateway.csv`, and the XIAO ESP32C3 firmware, flashing and board profile instructions below refer to the original SMD version.
+- **Through-hole components only**, no SMD soldering.
+- **2.54 mm grid:** The component leads are placed on a 2.54 mm grid, so the layout can be transferred hole by hole to a perfboard (pertinax).
+- **Single-sided:** All traces are on the bottom side. The only connections on the top side are 4 straight wire jumpers. The layout is therefore also suitable for a home-etched, single-sided PCB.
+- **ESP32-DevKitC-32D** development board, which is powered and programmed via USB.
+- **Screw terminals** for the EMS bus and an optional temperature sensor.
 
-This repository contains a schematic and PCB layout of an **EMS Bus Gateway**. With the EMS Bus Gateway and the [EMS-ESP32](https://github.com/mariusgreuel/EMS-ESP32) firmware, you can connect EMS Bus devices, such as the **Buderus Logamax** boilers to your home automation system.
+## Building the board
 
-## Introduction
+The KiCad project is in the [pcb](./pcb) folder. Use the layout as a template for placing the components:
 
-The assembled EMS Bus Gateway consists of three essential components:
+![3D view of the board layout](docs/ems-bus-gateway.png)
 
-- A voltage level converter that converts the EMS bus voltage levels to 3.3V TTL levels.
-- A micro-controller.
-- The EMS-ESP32 firmware.
+1. Open `pcb/ems-bus-gateway.kicad_pro` in KiCad and use the PCB editor as a placement and wiring reference. The layout measures about 99 x 71 mm, which is 39 x 28 holes.
+2. Place the components as shown. Observe the polarity of the diodes, the LED, the electrolytic capacitor `C2`, and the orientation of `U1` and `Q1`. I recommend using sockets for `U1` and the ESP32 board.
+3. Add the 4 wire jumpers on the top side: `+3V3`, `Tx`, `Rx` and `Temp`.
+4. Make the bottom side connections by following the traces of the bottom copper layer. Keep in mind that the layout is mirrored when you look at the board from below.
+5. Before you plug in the ESP32, check for solder bridges and make sure that there is no short circuit between `+3V3` and `GND`.
 
-The schematic uses a modified level convertor from the EMS reference schematic circulating the internet. For the micro-controller, a $5 [Seeed Studio XIAO ESP32C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) board is used. The micro-controller needs to be programmed with [EMS-ESP32](https://github.com/mariusgreuel/EMS-ESP32) firmware, which is capable of decoding the EMS bus protocol and broadcasting the EMS parameters into your network via MQTT. Finally, the assembled board may be fitted into a **Hammond 1551KGY** enclosure.
+This is what the solder side of the prototype looks like:
 
-The assembled EMS Bus Gateway board looks like this:
+![Solder side of the prototype](docs/IMG_7939.JPG)
 
-![image](docs/ems-bus-gateway-prototype.jpg)
+> Note: The prototype in the pictures differs slightly from the KiCad layout, for example in the position of the connector `J1` and the wire jumpers. When in doubt, follow the KiCad project.
 
-## EMS Bus Background
+### Component list
 
-Many Buderus devices, such as the **Buderus Logamax plus GB132 T** boiler, use a bus system called **EMS (Energy Management System)** to communicate with other devices, such as the RC30 room controller. The EMS bus is a simple two-wire serial bus that uses voltage/current modulation to transmit data. With the proper hardware and software, you can transmit many parameters of your boiler into your home automation system.
+| Reference | Qty | Value |
+| --------- | --- | ----- |
+| R1, R5 | 2 | 47k |
+| R2 | 1 | 27k |
+| R3, R17 | 2 | 1k |
+| R4, R7, R12, R14 | 4 | 10k |
+| R6 | 1 | 4.7k |
+| R8 | 1 | 100k |
+| R9, R10, R11, R13 | 4 | 910 Ohm (larger DIN0309 package) |
+| R16 | 1 | 150 Ohm |
+| C1, C10 | 2 | 10n |
+| C2 | 1 | 10u, electrolytic |
+| C3 | 1 | 68p |
+| C4, C5 | 2 | 1n |
+| C6 | 1 | 1.5n |
+| C7 | 1 | 100n |
+| D1, D2, D3, D6, D7 | 5 | 1N4148 |
+| D5 | 1 | LED, 3 mm |
+| D8 | 1 | BAT85 |
+| L1, L2 | 2 | 4.7uH, axial |
+| Q1 | 1 | BC337 |
+| U1 | 1 | LM393, DIP-8 |
+| U2 | 1 | ESP32-DevKitC-32D |
+| J1 | 1 | 3-pin pluggable screw terminal, 5.08 mm |
+| J5 | 1 | 2-pin pluggable screw terminal, 5.08 mm |
 
-For instance, you could use [Home Assistant](https://www.home-assistant.io/) to monitor the temperatures of your boiler. Here is a screenshot showing the relevant boiler temperatures during a 10 minutes heating interval:
+> Note: The file `pcb/ems-bus-gateway.csv` is an older export with SMD parts. Use the list above instead.
 
-![image](docs/home-assistant-heating-intervall.png)
+### Connectors and pin assignment
 
-## Build the EMS-ESP32 firmware
+| Connector | Pin 1 | Pin 2 | Pin 3 |
+| --------- | ----- | ----- | ----- |
+| J5 (EMS bus) | EMS2 | EMS1 | - |
+| J1 (temperature sensor, optional) | +3V3 | Temp | GND |
 
-To build the EMS-ESP32 firmware, we use the **PlatformIO** toolchain. Please refer to the [PlatformIO documentation](https://docs.platformio.org/en/latest/) on how to install and use **PlatformIO**. According to the original author of the EMS-ESP32 firmware, your should build the firmware on Linux.
+| Signal | ESP32 GPIO |
+| ------ | ---------- |
+| EMS Rx | 23 |
+| EMS Tx | 5 |
+| Temperature sensor (Dallas 1-Wire) | 18 |
+| LED | 2 |
 
-Instead of building the firmware locally, you may download pre-built binaries from my [EMS-ESP32 Releases](https://github.com/mariusgreuel/EMS-ESP32/releases).
+## EMS Bus background
 
-To setup the **PlatformIO** toolchain, run the following commands in a Linux bash:
+Many Buderus devices, such as the **Buderus Logamax plus GB132 T** boiler, use a bus system called **EMS (Energy Management System)** to communicate with other devices, such as the RC30 room controller. The EMS bus is a simple two-wire serial bus that uses voltage/current modulation to transmit data. The circuit on this board converts the EMS bus voltage levels to the 3.3V levels of the ESP32. The EMS-ESP firmware decodes the EMS bus protocol and publishes the parameters of your boiler to your network via MQTT, for instance to [Home Assistant](https://www.home-assistant.io/).
 
-```bash
-sudo apt install python3
-python3 -m venv ~/.venv/ems-esp32
-source ~/.venv/ems-esp32/bin/activate
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
-python -m pip install --upgrade pip
-pip install platformio
-pip install esptool
-nvm install 18
-nvm use 18
-npm install --global yarn
-git clone https://github.com/mariusgreuel/ems-esp32.git -b xiao-3.6.5 ~/repos/ems-esp32
-```
+## Flash the EMS-ESP firmware
 
-To build the EMS-ESP32 firmware for a **XIAO ESP32C3**, run the following command:
+The pin assignment matches a standard EMS-ESP board profile, so you can use the official pre-built firmware. There is no need to build it yourself.
 
-```bash
-source ~/.venv/ems-esp32/bin/activate
-nvm use 18
-cd ~/repos/ems-esp32
-git clean -xdf
-platformio run -e seeed_xiao_esp32c3
-```
+1. Connect the ESP32-DevKitC to your computer via USB.
+2. Download the latest firmware for the **ESP32 with 4MB flash** (`EMS-ESP-<version>-ESP32-4MB.bin`) from the [EMS-ESP releases](https://github.com/emsesp/EMS-ESP32/releases).
+3. Flash it using the [EMS-ESP Flash Tool](https://github.com/emsesp/EMS-ESP-Flasher/releases).
 
-After the build is completed, you will find the binaries in the `.pio\build\seeed_xiao_esp32c3` or `.pio\build\seeed_xiao_esp32s3` folder.
+For other methods, refer to the [EMS-ESP documentation](https://emsesp.github.io/docs/).
 
-## Flash the EMS-ESP32 firmware
+## Configure the EMS-ESP software
 
-To flash the EMS-ESP32 firmware on the XIAO ESP32, we use the **esptool.py** from Espressif. Please refer to the [Espressif documentation](https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/index.html) on how to install and use **esptool.py**.
+> Note: This is a quick-start guide. For detailed instructions, refer to the [EMS-ESP documentation](https://emsesp.github.io/docs/).
 
-To flash the EMS-ESP32 firmware on a **XIAO ESP32C3**, run the following command:
+After flashing, the EMS-ESP software creates a local WiFi access point that you use to connect the gateway to your WiFi network:
 
-```bash
-esptool.py --chip esp32c3 --port /dev/ttyUSB0 --baud 460800 --before=default_reset --after=hard_reset write_flash 0x0 bootloader.bin 0x8000 partitions.bin 0x10000 firmware.bin
-```
-
-## Configure the EMS-ESP32 software
-
-> Note: The documentation below is a quick-start guide to setup the EMS gateway. For detailed instructions, refer to the original documentation at <https://emsesp.github.io/docs/>.
-
-After you have flashed the XIAO ESP32, your need to configure the EMS-ESP32 software to connect it to your local WiFi network. Essentially, the EMS-ESP32 software creates a local WiFi access point that you can connect to. Then, you can open the dashboard of the EMS-ESP32 software using a web browser via a pre-defined username and password and connect the XIAO ESP32 to your local WiFi network:
-
-- Connect the WSP to a USB-C power supply.
+- Power the ESP32 via USB.
 - Connect to the new WiFi access point **ems-esp** using the WPA password **ems-esp-neo**.
 - Open the URL <http://ems-esp.local/> in a web browser.
 - Enter the username **admin** and the password **admin**.
 
-I recommend making the following configuration changes:
+The following configuration changes are recommended:
 
-- Under **Settings**, set **Board profile** to **Seeed Studio XIAO ESP32C3**.
-- Under **Network/Network Settings**, enter the SSID and password of your local WiFi network.
-- Under **Access Point/Access Point Settings**, set **Enable Access Point** to **Never**. Before you disable the access point ensure that your EMS Bus gateway has successfully connected to your local WiFi network.
-- Under **NTP/NTP Settings**, check **Enable NTP**.
-- Under **MQTT/MQTT Settings**, enable MQTT, enter the IP address of your MQTT broker, and enter your MQTT broker credentials. If you run Home Assistant, check **Enable MQTT Discovery**, and set **Discovery Type** to **Home Assistant**.
-- Under **Security**, create a new admin user and remove the pre-defined accounts.
+- In the application settings, set the **Board profile** to **BBQKees Gateway S32**. It uses the same pins as this board (LED 2, temperature sensor 18, Rx 23, Tx 5).
+- In the network settings, enter the SSID and password of your local WiFi network.
+- In the access point settings, disable the access point. Before you do so, ensure that the gateway has successfully connected to your local WiFi network.
+- In the NTP settings, enable NTP.
+- In the MQTT settings, enable MQTT and enter the IP address and credentials of your MQTT broker. If you run Home Assistant, enable **MQTT Discovery**, and set the discovery type to **Home Assistant**.
+- In the security settings, create a new admin user and remove the pre-defined accounts.
 
-As the EMS Bus Gateway is capable of manipulating the settings of your boiler and issuing arbitrary commands, I recommend putting the EMS gateway into **read-only mode**.
+As the EMS Bus Gateway is capable of manipulating the settings of your boiler and issuing arbitrary commands, it is recommended to enable the **read-only mode** in the application settings.
 
-> WARNING: If you choose to not enable **read-only mode**, be advised that it is possible to issue powerful commands such starting up the heater of your boiler, which may potentially damage your boiler.
-
-- Under **Settings**, check **Enable read-only mode**.
+> WARNING: If you choose to not enable **read-only mode**, be advised that it is possible to issue powerful commands such as starting up the heater of your boiler, which may potentially damage your boiler.
 
 ## Connect the EMS Bus Gateway to your boiler
 
-To connect the EMS Bus Gateway to your boiler, first connect a USB power supply to the USB-C port of the XIAO ESP32. The XIAO ESP32 requires a power supply of 5V. Refer to the [XIAO ESP32C3 documentation](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/) for details.
+Power the gateway with a 5V USB power supply connected to the ESP32-DevKitC. Then connect the two wires of the EMS bus to the screw terminal **J5**. The polarity does not matter.
 
-To connect the gateway to the boiler, you can use a 3.5mm TRS audio cable to connect the connector of the EMS Bus Gateway to the service port of your boiler.
+You can access the EMS bus of your boiler in one of these ways:
 
-The pinout of the TRS service port connector and the EMS Bus Gateway connector is as follows:
+- **Room controller connector:** Connect a two-wire cable to the EMS connector on the front panel of the boiler, for instance the orange/brown connector named **RC** ([picture](https://github.com/mariusgreuel/EMS-Bus-Gateway/blob/main/docs/front-panel-connector.jpg)). Refer to the service manual of your boiler for details.
+- **Service port:** Use a cable with a 3.5mm TRS plug on the boiler side ([picture](https://github.com/mariusgreuel/EMS-Bus-Gateway/blob/main/docs/ems-bus-gateway-service-port.jpg)) and connect only the two EMS bus wires to J5 ([pinout](https://github.com/mariusgreuel/EMS-Bus-Gateway/blob/main/docs/ems-service-plug-pinout.svg)).
 
-![image](docs/ems-service-plug-pinout.svg)
-
-Here is a picture of a Buderus Logamax plus GB132T Boiler with a RC30 controller.
-
-![image](docs/ems-bus-gateway-service-port.jpg)
-
-Instead of using the service port connector, you can connect a cable directly to the EMS front panel connector of your boiler. In this picture, the left orange/brown connector named **RC** (room controller) may be used. Refer to your boilers service manual for details. The polarity of this connector does not matter.
-
-![image](docs/front-panel-connector.jpg)
-
-## Other documents in this repository
-
-- [EMS Bus Gateway Rendering](./docs/ems-bus-gateway-rendering.jpg)
-- [EMS Bus Gateway Schematic (PDF))](./docs/ems-bus-gateway-schematic.pdf)
-- [EMS Bus Gateway Component Layout (PDF))](./docs/ems-bus-gateway-component-layout.pdf)
-- [EMS Bus Gateway Component List (PDF))](./docs/ems-bus-gateway-component-list.pdf)
-- [EMS Bus Gateway Gerber Files](./docs/ems-bus-gateway-gerber.zip)
-- [EMS Bus Gateway KiCad project](./pcb)
+> WARNING: Boilers contain mains voltage. Disconnect the boiler from the mains before you open it. You build and use this gateway at your own risk.
 
 ## References
 
-- EMS-ESP Firmware (EMS Bus Gateway Fork): <https://github.com/mariusgreuel/EMS-ESP32>
-- EMS-ESP Firmware (Original): <https://github.com/emsesp/EMS-ESP32>
-- EMS-ESP Firmware Documentation: <https://emsesp.github.io/docs/>
-- Seeed Studio XIAO Documentation: <https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction/>
+- Original EMS Bus Gateway project: <https://github.com/mariusgreuel/EMS-Bus-Gateway>
+- EMS-ESP firmware: <https://github.com/emsesp/EMS-ESP32>
+- EMS-ESP documentation: <https://emsesp.github.io/docs/>
 
 ## License
 
 The EMS Bus Gateway schematic, PCB layout, and documentation is released under the GNU GPLv3.
 
-Copyright 2023 Marius Greuel.
+Copyright 2023 Marius Greuel (original project).
+
+Modified in 2026 by [solcer](https://github.com/solcer): through-hole, single-sided layout with ESP32-DevKitC.
