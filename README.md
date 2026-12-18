@@ -90,11 +90,11 @@ The pin assignment matches a standard EMS-ESP board profile, so you can use the 
 2. Download the latest firmware for the **ESP32 with 4MB flash** (`EMS-ESP-<version>-ESP32-4MB.bin`) from the [EMS-ESP releases](https://github.com/emsesp/EMS-ESP32/releases).
 3. Flash it using the [EMS-ESP Flash Tool](https://github.com/emsesp/EMS-ESP-Flasher/releases).
 
-For other methods, refer to the [EMS-ESP documentation](https://emsesp.github.io/docs/).
+For other methods, refer to the [EMS-ESP documentation](https://docs.emsesp.org/).
 
 ## Configure the EMS-ESP software
 
-> Note: This is a quick-start guide. For detailed instructions, refer to the [EMS-ESP documentation](https://emsesp.github.io/docs/).
+> Note: This is a quick-start guide. For detailed instructions, refer to the [EMS-ESP documentation](https://docs.emsesp.org/).
 
 After flashing, the EMS-ESP software creates a local WiFi access point that you use to connect the gateway to your WiFi network:
 
@@ -131,7 +131,7 @@ You can access the EMS bus of your boiler in one of these ways:
 
 - Original EMS Bus Gateway project: <https://github.com/mariusgreuel/EMS-Bus-Gateway>
 - EMS-ESP firmware: <https://github.com/emsesp/EMS-ESP32>
-- EMS-ESP documentation: <https://emsesp.github.io/docs/>
+- EMS-ESP documentation: <https://docs.emsesp.org/>
 
 ## License
 
