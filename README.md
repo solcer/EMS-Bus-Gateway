@@ -1,5 +1,26 @@
 # EMS Bus Gateway
 
+> **This is a modified version of [mariusgreuel/EMS-Bus-Gateway](https://github.com/mariusgreuel/EMS-Bus-Gateway)**, redesigned with through-hole components for a single-sided PCB. See below for the differences.
+
+## Differences from the original project
+
+- **Through-hole components only:** All SMD parts were replaced by through-hole parts, so the board is easy to solder by hand.
+- **Single-sided PCB:** All traces are on the bottom copper layer. The only connections on the top side are 4 straight wire jumpers (`+3V3`, `Tx`, `Rx` and `Temp`), so the board is suitable for home etching.
+- **Can be built on perfboard:** If you prefer, you can build the circuit on a perforated prototyping board (pertinax), using the same layout as shown in the PCB file.
+- **ESP32-DevKitC-32D** instead of the Seeed Studio XIAO ESP32C3.
+- **Screw terminals** for the EMS bus (`J5`) and for an additional 3-pin `+3V3` / `Temp` / `GND` connector (`J1`).
+
+The board measures about 99 x 71 mm. The ESP32 pins are assigned as follows:
+
+| Signal | GPIO |
+| ------ | ---- |
+| Rx     | 23   |
+| Tx     | 5    |
+| Temp   | 18   |
+| LED    | 2    |
+
+> Note: The modified design is in the [KiCad project](./pcb). The files in `docs` (schematic, component layout, component list, Gerber files and pictures), the component list `pcb/ems-bus-gateway.csv`, and the XIAO ESP32C3 firmware, flashing and board profile instructions below refer to the original SMD version.
+
 This repository contains a schematic and PCB layout of an **EMS Bus Gateway**. With the EMS Bus Gateway and the [EMS-ESP32](https://github.com/mariusgreuel/EMS-ESP32) firmware, you can connect EMS Bus devices, such as the **Buderus Logamax** boilers to your home automation system.
 
 ## Introduction
