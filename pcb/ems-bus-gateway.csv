@@ -1,0 +1,36 @@
+Reference,Qty,Value,DNP,Exclude from BOM,Exclude from Board,Exclude from Simulation,Exclude from Position Files,Footprint,Datasheet
+C1,1,10n,,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+"C2,C9",2,10u,,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_Tantalum_SMD:CP_EIA-6032-28_Kemet-C,
+C3,1,68p,robot sepeti,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+"C4,C5",2,1n,,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+C6,1,1.5n,robot sepeti,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+"C7,C8",2,100n,,,,,${EXCLUDE_FROM_POS_FILES},Capacitor_SMD:C_0805_2012Metric,
+D1,1,1N4148,,,,,${EXCLUDE_FROM_POS_FILES},Diode_SMD:D_SOD-123,https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf
+"D2,D3",2,BAT54S,,,,,${EXCLUDE_FROM_POS_FILES},Package_TO_SOT_SMD:SOT-23,https://www.diodes.com/assets/Datasheets/ds11005.pdf
+D4,1,BAT46,,,,,${EXCLUDE_FROM_POS_FILES},Diode_SMD:D_SOD-123,http://www.vishay.com/docs/85662/bat46.pdf
+D5,1,LED,,,,,${EXCLUDE_FROM_POS_FILES},LED_SMD:LED_0805_2012Metric,
+"H1,H2",2,MountingHole,,,,,${EXCLUDE_FROM_POS_FILES},MountingHole:MountingHole_2.5mm,
+J1,1,AudioJack3,,,,,${EXCLUDE_FROM_POS_FILES},Connector_Audio:Jack_3.5mm_Lumberg_1503_07_Horizontal,
+J2,1,Barrel_Jack_Switch,,,,,${EXCLUDE_FROM_POS_FILES},Project:Lumberg-NEB-21-R,
+J3,1,Conn_01x08,,,,,${EXCLUDE_FROM_POS_FILES},Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical,
+J4,1,Conn_01x03,,,,,${EXCLUDE_FROM_POS_FILES},Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,
+"L1,L2",2,4.7u,,,,,${EXCLUDE_FROM_POS_FILES},Inductor_SMD:L_1210_3225Metric,
+"R1,R5",2,47k,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+R2,1,28k,27k +1k,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+R3,1,1k,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+"R4,R7,R12,R15",4,10k,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+R6,1,4K7,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+R8,1,100k,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+"R9,R10,R11,R13",4,910,1x100R 0.5W,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+R14,1,100,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+R16,1,150,,,,,${EXCLUDE_FROM_POS_FILES},Resistor_SMD:R_0805_2012Metric,
+T1,1,BC847,2n3904,,,,${EXCLUDE_FROM_POS_FILES},Package_TO_SOT_SMD:SOT-23,http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657
+TP1,1,GND,,,,,${EXCLUDE_FROM_POS_FILES},TestPoint:TestPoint_Pad_D1.0mm,
+TP2,1,EMS1,,,,,${EXCLUDE_FROM_POS_FILES},TestPoint:TestPoint_Pad_D1.0mm,
+TP3,1,EMS2,,,,,${EXCLUDE_FROM_POS_FILES},TestPoint:TestPoint_Pad_D1.0mm,
+TP4,1,EMS,,,,,${EXCLUDE_FROM_POS_FILES},TestPoint:TestPoint_Pad_D1.0mm,
+TP5,1,Uref,,,,,${EXCLUDE_FROM_POS_FILES},TestPoint:TestPoint_Pad_D1.0mm,
+TP6,1,Tx,,,,,${EXCLUDE_FROM_POS_FILES},TestPoint:TestPoint_Pad_D1.0mm,
+TP7,1,Rx,,,,,${EXCLUDE_FROM_POS_FILES},TestPoint:TestPoint_Pad_D1.0mm,
+U1,1,LM393,,,,,${EXCLUDE_FROM_POS_FILES},Package_SO:SO-8_3.9x4.9mm_P1.27mm,http://www.ti.com/lit/ds/symlink/lm393.pdf
+U2,1,XIAO-ESP32C3,,,,,${EXCLUDE_FROM_POS_FILES},Project:Seeed Studio XIAO,
